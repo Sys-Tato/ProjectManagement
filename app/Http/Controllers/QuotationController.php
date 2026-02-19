@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Quotation;
+use App\Models\Payment;
 use Carbon\Carbon;
 
 class QuotationController extends Controller
@@ -96,6 +97,30 @@ class QuotationController extends Controller
 
         return redirect()->route('quotations.index')
                          ->with('success', 'Quotation deleted successfully!');
+    }
+
+    // Store payment for quotation
+    public function storePayment(Request $request, Quotation $quotation)
+    {
+        $validated = $request->validate([
+            'amount' => 'required|numeric|min:0.01',
+            'payment_date' => 'required|date',
+            'payment_mode' => 'required|in:cash,check,credit_card,bank_transfer,online,other',
+            'notes' => 'nullable|string|max:500',
+        ]);
+
+        // Check if payment doesn't exceed remaining amount
+        if ($validated['amount'] > $quotation->remaining_amount) {
+            return back()
+                ->withErrors(['amount' => 'Payment amount cannot exceed remaining amount of ₱' . number_format($quotation->remaining_amount, 2)])
+                ->withInput();
+        }
+
+        $validated['quotation_id'] = $quotation->id;
+        Payment::create($validated);
+
+        return redirect()->route('quotations.show', $quotation)
+                         ->with('success', 'Payment recorded successfully!');
     }
 
     // Generate quotation number in format: Project-YYYYMM-XXX

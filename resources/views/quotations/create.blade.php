@@ -38,6 +38,18 @@
                                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                             @enderror
                         </div>
+
+                        <div>
+                            <label for="customer_email" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Customer Email
+                            </label>
+                            <input type="email" name="customer_email" id="customer_email" value="{{ old('customer_email') }}"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 transition duration-200 @error('customer_email') border-red-500 @enderror"
+                                placeholder="customer@example.com">
+                            @error('customer_email')
+                                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                            @enderror
+                        </div>
                     </div>
 
                     <!-- Project Duration -->

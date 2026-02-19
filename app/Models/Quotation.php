@@ -10,7 +10,7 @@ class Quotation extends Model
     use HasFactory;
 
     protected $fillable = [
-        'project_name',     // previously customer_name
+        'project_name',
         'customer_email',
         'quotation_number',
         'total_amount',
@@ -27,4 +27,19 @@ class Quotation extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    public function getTotalPaymentsAttribute()
+    {
+        return $this->payments()->sum('amount') ?? 0;
+    }
+
+    public function getRemainingAmountAttribute()
+    {
+        return $this->total_amount - $this->total_payments;
+    }
 }

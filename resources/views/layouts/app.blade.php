@@ -13,7 +13,7 @@
         <div class="p-8 border-b border-slate-800">
             <div class="flex items-center">
                 <span class="text-2xl font-bold text-white tracking-wide">
-                    MGPC
+                    DealDraft
                 </span>
             </div>
         </div>
@@ -53,6 +53,25 @@
     </aside>
     <!-- MAIN CONTENT - WITH LEFT MARGIN TO ACCOUNT FOR FIXED SIDEBAR -->
     <main class="flex-1 p-8 overflow-auto ml-72">
+        <!-- Flash Messages -->
+        @if(session('success'))
+            <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <p class="text-green-700 font-medium">{{ session('success') }}</p>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+                <p class="text-red-700 font-medium">{{ session('error') }}</p>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 </body>

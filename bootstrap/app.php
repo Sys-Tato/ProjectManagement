@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Ensure web middleware is applied - includes sessions and CSRF
+        $middleware->web(append: [
+            // Additional web middleware can be added here if needed
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

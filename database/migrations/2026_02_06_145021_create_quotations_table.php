@@ -15,7 +15,7 @@ return new class extends Migration
 
             // Project info
             $table->string('project_name');
-            $table->string('contact_email')->nullable();
+            $table->string('customer_email')->nullable();
 
             // Project duration
             $table->date('start_date')->nullable();
